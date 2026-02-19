@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyrexyyy Store • Sewa Bot</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background: linear-gradient(145deg, #0b1120 0%, #19223f 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .glass-card { background: rgba(18, 25, 45, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(90,150,255,0.25); border-radius: 2.5rem; box-shadow: 0 25px 50px -8px rgba(0,0,0,0.6); padding: 2rem 2rem 2.5rem; width: 100%; max-width: 1200px; color: #eef4ff; }
+        .header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.25rem; }
+        .logo-img { max-height: 60px; max-width: 200px; object-fit: contain; }
+        h1 { font-weight: 600; font-size: 2.5rem; background: linear-gradient(120deg, #b1d0ff, #7aa9ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 0; }
+        .subhead { font-size: 1rem; color: #9bb3df; border-left: 3px solid #3d7eff; padding-left: 1rem; margin-bottom: 2rem; }
+        .hidden { display: none !important; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-size: 0.9rem; color: #b8ceff; margin-bottom: 0.4rem; }
+        input, .search-input, select, textarea { width: 100%; padding: 0.9rem 1.4rem; background: rgba(8,18,36,0.7); border: 1px solid #2b4170; border-radius: 2rem; font-size: 1rem; color: white; outline: none; }
+        input:focus, select:focus, textarea:focus { border-color: #5f91ff; box-shadow: 0 0 0 3px rgba(95,145,255,0.3); background: #0b1429; }
+        .btn { background: linear-gradient(135deg, #2756d9, #1a3b9e); border: none; padding: 0.9rem 2rem; font-size: 1.1rem; font-weight: 600; border-radius: 3rem; color: white; cursor: pointer; box-shadow: 0 8px 18px rgba(0,30,100,0.5); transition: 0.15s; width: 100%; border: 1px solid rgba(255,255,255,0.1); }
+        .btn:hover { background: linear-gradient(135deg, #3569f0, #2249bb); transform: scale(1.02); }
+        .btn-small { padding: 0.6rem 1.5rem; font-size: 0.9rem; width: auto; background: #1f3b77; border-radius: 2rem; }
+        .btn-danger { background: #a13d3d; }
+        .btn-success { background: #1d6b41; }
+        .user-table { margin-top: 2.2rem; background: rgba(0,10,30,0.5); border-radius: 2rem; padding: 1.5rem 1.2rem; border: 1px solid #2f4172; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { color: #9bb9ff; font-weight: 500; padding-bottom: 0.5rem; text-align: left; }
+        td { padding: 0.6rem 0; border-bottom: 1px dashed #2f4570; color: #d3e0ff; }
+        .badge { background: #1f3a7a; padding: 0.2rem 0.8rem; border-radius: 30px; font-size: 0.75rem; color: #bfd6ff; display: inline-block; }
+        .badge-banned { background: #7a2f2f; color: #ffbaba; }
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .user-profile { background: rgba(20,40,75,0.6); border-radius: 3rem; padding: 0.8rem 1.8rem; display: flex; align-items: center; gap: 1.5rem; border: 1px solid #3a5790; }
+        .profile-pic { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: #0a142c; transition: all 0.3s ease; }
+        .border-chinese { border: 4px solid #c99b3c; box-shadow: 0 0 15px #ffd700; }
+        .border-aot { border: 4px solid #5d4a36; box-shadow: 0 0 15px #8b5a2b; }
+        .border-naruto { border: 4px solid #ff8c00; box-shadow: 0 0 15px #ff4500; }
+        .border-ramadhan { border: 4px solid #2e8b57; box-shadow: 0 0 15px #32cd32; }
+        .profile-item { display: flex; flex-direction: column; }
+        .profile-label { font-size: 0.7rem; color: #90abeb; text-transform: uppercase; }
+        .profile-value { font-weight: 700; font-size: 1.2rem; color: white; }
+        .token-box { background: #0a142c; padding: 1rem 1.8rem; border-radius: 3rem; border: 1px solid #4f73cf; font-family: monospace; color: #ffd966; margin: 1.2rem 0; }
+        .wa-button { background: #075e54; border: 1px solid #25d366; border-radius: 3rem; padding: 0.9rem 2rem; display: inline-flex; align-items: center; gap: 0.8rem; font-size: 1.3rem; font-weight: 600; color: white; margin: 1rem 0 1.8rem 0; text-decoration: none; }
+        .wa-button:hover { background: #128c7e; }
+        .video-section { background: #030c1a; border-radius: 2rem; padding: 1.8rem; border: 1px solid #4460a8; margin: 1.8rem 0; }
+        .video-banner { width: 100%; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 16/9; background: #000; }
+        video { width: 100%; height: 100%; object-fit: cover; }
+        .video-control { margin-top: 1.2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .video-control input { flex: 3; }
+        .video-control button { flex: 1; background: #1f3b77; border: none; border-radius: 3rem; color: white; padding: 0 1.5rem; cursor: pointer; }
+        .logout-btn { background: rgba(255,60,80,0.2); border: 1px solid #ff5f75; color: #ffb0b8; padding: 0.6rem 1.8rem; border-radius: 3rem; cursor: pointer; }
+        .logout-btn:hover { background: #ff3750; color: white; }
+        .error-msg { color: #ffadad; background: #4d1f2c; border-radius: 3rem; padding: 0.5rem 1.5rem; margin: 1rem 0; text-align: center; }
+        .footer-note { font-size: 0.8rem; color: #6b83b0; margin-top: 1.5rem; text-align: center; }
+        .small-note { font-size: 0.8rem; color: #a5b9f0; background: #0d1b30; padding: 0.3rem 1rem; border-radius: 2rem; margin-top: 1rem; }
+        .management-section, .edit-profile-section, .search-section, .role-management-section, .vip-management-section, .iklan-section, .broadcast-section, .logo-section { background: rgba(10,20,45,0.7); border-radius: 2rem; padding: 1.5rem; border: 1px solid #4c6ab0; margin-top: 2rem; }
+        .file-input { background: #0d1a33; padding: 0.8rem; border-radius: 2rem; color: #b0c6ff; border: 1px dashed #5f7ec9; width: 100%; }
+        .profile-pic-preview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid #5f91ff; margin-bottom: 1rem; }
+        .search-result-item { padding: 0.5rem 1rem; border-bottom: 1px solid #2f4570; display: flex; align-items: center; gap: 10px; }
+        .search-result-img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+        .iklan-container { position: relative; background-size: cover; background-position: center; border-radius: 1.5rem; padding: 2rem; color: white; text-shadow: 0 2px 5px black; border: 2px solid gold; }
+        .promo-close-btn { position: absolute; top: 10px; right: 15px; background: rgba(255,255,255,0.3); border: none; color: white; font-size: 2rem; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid white; }
+        .broadcast-container { display: flex; flex-direction: column; gap: 1rem; }
+        .message-bubble { background: #1a2a4a; border-radius: 1rem; padding: 1rem; border: 1px solid #5f91ff; max-width: 80%; position: relative; }
+        .message-bubble.admin { background: #2a3a6a; }
+        .delete-msg-btn { position: absolute; top: 5px; right: 5px; background: rgba(255,0,0,0.5); border: none; color: white; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; }
+    </style>
+</head>
+<body>
+<div class="glass-card" id="mainCard">
+    <div class="header" id="header">
+        <h1 id="headerTitle">⚡ dyrexyyy BOT SEWA</h1>
+        <img id="headerLogo" class="logo-img hidden" src="" alt="Logo">
+    </div>
+    <div class="subhead">akses token · video banner · wa center</div>
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection">
+        <div style="max-width:440px; margin:0 auto;">
+            <div class="form-group">
+                <label>👤 Username</label>
+                <input type="text" id="loginUsername" placeholder="contoh: dyrexyy">
+            </div>
+            <div class="form-group">
+                <label>🔐 Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••">
+            </div>
+            <button class="btn" id="loginBtn">MASUK DASHBOARD</button>
+            <div id="loginError" class="error-msg hidden"></div>
+        </div>
+        <div class="user-table">
+            <h3>📋 10 AKUN TEST (username / role)</h3>
+            <table id="userListTable"></table>
+            <div class="small-note">🔑 Password: (dyrexyy: dyrexyy123, fahri: fahri123, cilla: cilla123, adyhansome: adyboss, joko: jokopass, sari: saripass, budi: budipass, rina: rina123, agus: agusaja, dewi: dewicantik)</div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboardSection" class="hidden">
+        <div class="dashboard-header">
+            <div class="user-profile" id="userProfile"></div>
+            <button class="logout-btn" id="logoutBtn">↪️ KELUAR</button>
+        </div>
+        <div class="token-box" id="tokenDisplay">adyhansome_***</div>
+        <a class="wa-button" href="https://wa.me/6283836143516" target="_blank"><span>📞</span> +62 838-3614-3516 (WA Bot)</a>
+
+        <!-- BANNER VIDEO -->
+        <div class="video-section">
+            <h3>🎬 BANNER VIDEO (auto replay)</h3>
+            <div class="video-banner">
+                <video id="videoPlayer" controls playsinline loop>
+                    <source id="videoSource" src="" type="video/mp4">
+                </video>
+            </div>
+            <div id="videoControl" class="video-control hidden">
+                <input type="text" id="videoLinkInput" placeholder="https://files.catbox.moe/xxxxxx.mp4" value="">
+                <button id="setVideoBtn">🎞️ GANTI VIDEO</button>
+            </div>
+        </div>
+
+        <!-- IKLAN MEMBER -->
+        <div id="iklanMemberSection" class="iklan-section hidden">
+            <h3>📢 Promo Spesial Member!</h3>
+            <div class="iklan-container" id="promoIklan">
+                <button class="promo-close-btn" id="closePromoBtn">×</button>
+                <div class="promo-content">
+                    <div class="promo-title">PROMO TERBATAS</div>
+                    <div class="promo-subtitle">Top Up Free Fire Murah Meriah Coy!</div>
+                    <div class="promo-code">Pakai kode <strong>ADENGACOR</strong> sekarang!</div>
+                    <div class="promo-expiry">Berlaku sampai 28 Februari 2026</div>
+                    <div class="promo-fire">🔥 FIRE</div>
+                    <div class="promo-support">Didukung oleh FFKIPAS</div>
+                </div>
+                <div id="iklanControl" class="iklan-control hidden">
+                    <input type="file" id="iklanFileInput" accept="image/*" class="file-input">
+                    <button id="setIklanBtn" class="btn-small">GANTI GAMBAR</button>
+                </div>
+                <p class="small-note">Klik × 10x untuk menutup</p>
+            </div>
+        </div>
+
+        <!-- BROADCAST (admin) -->
+        <div id="broadcastSection" class="broadcast-section hidden">
+            <h3>📢 Broadcast ke Semua User</h3>
+            <div class="form-group"><textarea id="broadcastMessage" placeholder="Pesan..."></textarea></div>
+            <div class="broadcast-actions">
+                <button class="btn btn-small" id="sendBroadcastBtn">KIRIM</button>
+                <button class="btn btn-small btn-danger" id="deleteAllBroadcastBtn">HAPUS SEMUA</button>
+            </div>
+            <div id="broadcastStatus" class="small-note"></div>
+            <div style="margin-top:1rem;"><h4>Pesan Terkirim:</h4><div id="broadcastMessageList" class="broadcast-container"></div></div>
+        </div>
+
+        <!-- INBOX (member) -->
+        <div id="inboxSection" class="broadcast-section hidden">
+            <h3>📬 Pesan dari Admin</h3>
+            <div id="inboxMessages" class="broadcast-container"></div>
+        </div>
+
+        <!-- EDIT PROFIL -->
+        <div class="edit-profile-section">
+            <h3>✏️ Edit Profil</h3>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <div>
+                    <img id="profilePicPreview" class="profile-pic-preview" src="https://via.placeholder.com/80/0a142c/5f91ff?text=IMG">
+                </div>
+                <div style="flex:1;">
+                    <div class="form-group"><label>Username Baru</label><input type="text" id="newUsername"></div>
+                    <div class="form-group"><label>Password Baru</label><input type="password" id="newPassword" placeholder="Min 6 karakter"></div>
+                    <div class="form-group"><label>Konfirmasi Password</label><input type="password" id="confirmPassword"></div>
+                    <div class="form-group"><label>Foto Profil (Gambar)</label><input type="file" id="profilePicInput" accept="image/*" class="file-input"></div>
+                    <div id="borderThemeGroup" class="form-group hidden"><label>Tema Border</label><select id="borderThemeSelect"><option value="chinese">Kerajaan Cina</option><option value="aot">Attack on Titan</option><option value="naruto">Naruto</option><option value="ramadhan">Ramadhan</option></select></div>
+                    <button class="btn btn-small" id="saveProfileBtn">SIMPAN PERUBAHAN</button>
+                    <div id="profileMessage" class="error-msg hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOGO (admin) -->
+        <div id="logoSection" class="logo-section hidden">
+            <h3>🖼️ Ubah Logo Web</h3>
+            <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+                <div><img id="logoPreview" class="logo-img" src=""></div>
+                <div style="flex:1;"><input type="file" id="logoFileInput" accept="image/*" class="file-input"><button class="btn btn-small" id="setLogoBtn">GANTI</button><button class="btn btn-small btn-danger" id="resetLogoBtn">RESET</button></div>
+            </div>
+        </div>
+
+        <!-- PENCARIAN -->
+        <div class="search-section">
+            <h3>🔍 Cari Teman</h3>
+            <input type="text" id="searchUserInput" class="search-input" placeholder="Ketik username...">
+            <div id="searchResult" style="margin-top:1rem; max-height:200px; overflow-y:auto; background:#0a142c; border-radius:1rem; padding:0.5rem;"></div>
+        </div>
+
+        <!-- MANAJEMEN USER (ban/unban) -->
+        <div id="userManagement" class="management-section hidden">
+            <h3>👥 Manajemen User (Ban/Unban)</h3>
+            <div style="overflow-x:auto;"><table id="userManageTable"><thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="userManageBody"></tbody></table></div>
+            <p class="small-note">Hanya member & VIP yang bisa di-ban.</p>
+        </div>
+
+        <!-- MANAJEMEN ROLE (owner) -->
+        <div id="roleManagement" class="role-management-section hidden">
+            <h3>👑 Manajemen Role (Owner)</h3>
+            <div style="overflow-x:auto;"><table id="roleManageTable"><thead><tr><th>Username</th><th>Current Role</th><th>New Role</th><th>Aksi</th></tr></thead><tbody id="roleManageBody"></tbody></table></div>
+        </div>
+
+        <!-- MANAJEMEN ROLE (admin dyrexyy) -->
+        <div id="adminRoleManagement" class="role-management-section hidden">
+            <h3>⚙️ Manajemen Role (Admin dyrexyy)</h3>
+            <div style="overflow-x:auto;"><table id="adminRoleManageTable"><thead><tr><th>Username</th><th>Current Role</th><th>New Role</th><th>Aksi</th></tr></thead><tbody id="adminRoleManageBody"></tbody></table></div>
+        </div>
+
+        <!-- MANAJEMEN VIP (admin dyrexyy) -->
+        <div id="vipManagement" class="vip-management-section hidden">
+            <h3>⭐ Atur Member VIP</h3>
+            <div style="overflow-x:auto;"><table id="vipManageTable"><thead><tr><th>Username</th><th>Current Role</th><th>Set VIP</th><th>Durasi</th><th>Aksi</th></tr></thead><tbody id="vipManageBody"></tbody></table></div>
+        </div>
+
+        <div style="display:flex; gap:0.8rem; flex-wrap:wrap;"><span class="badge">✨ token awalan adyhansome</span><span class="badge">📲 WA Bot</span></div>
+    </div>
+    <div class="footer-note">© dyrexyyy store</div>
+</div>
+
+<script>
+(function() {
+    // ========== DATA DEFAULT ==========
+    const DEFAULT_VIDEO = "https://files.catbox.moe/9p2o7j.mp4";
+    const DEFAULT_IKLAN = "https://via.placeholder.com/800x400/1f3a7a/ffffff?text=Promo+FF";
+    const DEFAULT_USERS = [
+        { username: "dyrexyy", password: "dyrexyy123", role: "admin", token: "adyhansome_dyrexyy_7Xq", profilePic: "", borderTheme: "chinese", vipExpiresAt: null },
+        { username: "fahri", password: "fahri123", role: "member", token: "adyhansome_fahri_k92", profilePic: "", borderTheme: "", vipExpiresAt: null },
+        { username: "cilla", password: "cilla123", role: "VIP member", token: "adyhansome_cilla_vip3", profilePic: "", borderTheme: "chinese", vipExpiresAt: Date.now() + 30*24*60*60*1000 },
+        { username: "adyhansome", password: "adyboss", role: "owner", token: "adyhansome_owner_001", profilePic: "", borderTheme: "naruto", vipExpiresAt: null },
+        { username: "joko", password: "jokopass", role: "member", token: "adyhansome_joko_swd", profilePic: "", borderTheme: "", vipExpiresAt: null },
+        { username: "sari", password: "saripass", role: "member", token: "adyhansome_sari_m22", profilePic: "", borderTheme: "", vipExpiresAt: null },
+        { username: "budi", password: "budipass", role: "member", token: "adyhansome_budi_xt", profilePic: "", borderTheme: "", vipExpiresAt: null },
+        { username: "rina", password: "rina123", role: "VIP member", token: "adyhansome_rina_xy", profilePic: "", borderTheme: "naruto", vipExpiresAt: Date.now() + 7*24*60*60*1000 },
+        { username: "agus", password: "agusaja", role: "member", token: "adyhansome_agus_7f", profilePic: "", borderTheme: "", vipExpiresAt: null },
+        { username: "dewi", password: "dewicantik", role: "member", token: "adyhansome_dewi_h9", profilePic: "", borderTheme: "", vipExpiresAt: null }
+    ];
+
+    // ========== STORAGE KEYS ==========
+    const VIDEO_KEY = 'dyrexyyy_video_url';
+    const BANNED_KEY = 'dyrexyyy_banned_users';
+    const USERS_KEY = 'dyrexyyy_users_data';
+    const IKLAN_KEY = 'dyrexyyy_iklan_gambar';
+    const BROADCAST_KEY = 'dyrexyyy_broadcast_messages';
+    const LOGO_KEY = 'dyrexyyy_logo';
+
+    // ========== INIT LOCALSTORAGE ==========
+    function initStorage() {
+        if (!localStorage.getItem(VIDEO_KEY)) localStorage.setItem(VIDEO_KEY, DEFAULT_VIDEO);
+        if (!localStorage.getItem(BANNED_KEY)) localStorage.setItem(BANNED_KEY, JSON.stringify([]));
+        if (!localStorage.getItem(USERS_KEY)) localStorage.setItem(USERS_KEY, JSON.stringify(DEFAULT_USERS));
+        if (!localStorage.getItem(IKLAN_KEY)) localStorage.setItem(IKLAN_KEY, DEFAULT_IKLAN);
+        if (!localStorage.getItem(BROADCAST_KEY)) localStorage.setItem(BROADCAST_KEY, JSON.stringify([]));
+    }
+    initStorage();
+
+    // ========== LOAD USERS ==========
+    function loadUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY)); } 
+        catch { return DEFAULT_USERS; }
+    }
+    let users = loadUsers();
+
+    // ========== SAVE USERS ==========
+    function saveUsers() { localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
+
+    // ========== BANNED ==========
+    function getBanned() { return JSON.parse(localStorage.getItem(BANNED_KEY)) || []; }
+    function saveBanned(b) { localStorage.setItem(BANNED_KEY, JSON.stringify(b)); }
+    function isBanned(u) { return getBanned().includes(u); }
+    function banUser(u) { let b = getBanned(); if (!b.includes(u)) { b.push(u); saveBanned(b); } }
+    function unbanUser(u) { saveBanned(getBanned().filter(x => x !== u)); }
+
+    // ========== VIP EXPIRATION ==========
+    function checkVip() {
+        let changed = false;
+        const now = Date.now();
+        users.forEach(u => {
+            if (u.role === 'VIP member' && u.vipExpiresAt && u.vipExpiresAt < now) {
+                u.role = 'member'; u.vipExpiresAt = null; u.borderTheme = ''; changed = true;
+            }
+        });
+        if (changed) saveUsers();
+    }
+
+    // ========== BROADCAST ==========
+    function getMessages() { return JSON.parse(localStorage.getItem(BROADCAST_KEY)) || []; }
+    function saveMessages(m) { localStorage.setItem(BROADCAST_KEY, JSON.stringify(m)); }
+    function addMessage(text) { let m = getMessages(); m.push({ id: Date.now() + Math.random(), text, time: new Date().toLocaleString(), sender: 'admin' }); saveMessages(m); }
+    function deleteMessage(id) { saveMessages(getMessages().filter(m => m.id !== id)); }
+    function deleteAllMessages() { saveMessages([]); }
+
+    // ========== LOGO ==========
+    function getLogo() { return localStorage.getItem(LOGO_KEY); }
+    function setLogo(url) { if (url) localStorage.setItem(LOGO_KEY, url); else localStorage.removeItem(LOGO_KEY); updateHeader(); }
+    function updateHeader() {
+        const logo = getLogo();
+        document.getElementById('headerTitle').classList.toggle('hidden', !!logo);
+        document.getElementById('headerLogo').classList.toggle('hidden', !logo);
+        if (logo) document.getElementById('headerLogo').src = logo;
+    }
+
+    // ========== VIDEO URL ==========
+    function getVideoUrl() { return localStorage.getItem(VIDEO_KEY) || DEFAULT_VIDEO; }
+    function setVideoUrl(url) { localStorage.setItem(VIDEO_KEY, url); document.getElementById('videoSource').src = url; document.getElementById('videoPlayer').load(); }
+
+    // ========== IKLAN ==========
+    function getIklan() { return localStorage.getItem(IKLAN_KEY) || DEFAULT_IKLAN; }
+    function setIklan(url) { localStorage.setItem(IKLAN_KEY, url); document.getElementById('promoIklan').style.backgroundImage = `url('${url}')`; }
+
+    // ========== BORDER CLASS ==========
+    function borderClass(role, theme) { return (role === 'admin' || role === 'VIP member' || role === 'owner') && theme ? `border-${theme}` : ''; }
+
+    // ========== RENDER TABEL LOGIN ==========
+    function renderUserTable() {
+        let html = '<tr><th>Username</th><th>Role</th></tr>';
+        users.forEach(u => html += `<tr><td>${u.username}</td><td>${u.role}</td></tr>`);
+        document.getElementById('userListTable').innerHTML = html;
+    }
+    renderUserTable();
+
+    // ========== SESSION ==========
+    function getLoggedInUser() { const d = sessionStorage.getItem('dyrexyy_user'); return d ? JSON.parse(d) : null; }
+    function setLoggedInUser(u) { sessionStorage.setItem('dyrexyy_user', JSON.stringify(u)); }
+    function clearSession() { sessionStorage.removeItem('dyrexyy_user'); }
+
+    // ========== DASHBOARD ==========
+    function showDashboard(user) {
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        document.getElementById('tokenDisplay').innerText = user.token;
+
+        // Profile (hanya gambar)
+        const profileDiv = document.getElementById('userProfile');
+        const border = borderClass(user.role, user.borderTheme);
+        profileDiv.innerHTML = `<img src="${user.profilePic || 'https://via.placeholder.com/50/0a142c/5f91ff?text=User'}" class="profile-pic ${border}">
+            <div class="profile-item"><span class="profile-label">user</span><span class="profile-value">${user.username}</span></div>
+            <div class="profile-item"><span class="profile-label">role</span><span class="profile-value">${user.role}</span></div>`;
+
+        // Preview gambar
+        document.getElementById('profilePicPreview').src = user.profilePic || 'https://via.placeholder.com/80/0a142c/5f91ff?text=IMG';
+
+        document.getElementById('newUsername').value = user.username;
+        document.getElementById('newPassword').value = '';
+        document.getElementById('confirmPassword').value = '';
+
+        // Border selector
+        const borderGroup = document.getElementById('borderThemeGroup');
+        if (user.role === 'admin' || user.role === 'VIP member' || user.role === 'owner') {
+            borderGroup.classList.remove('hidden');
+            document.getElementById('borderThemeSelect').value = user.borderTheme || 'chinese';
+        } else borderGroup.classList.add('hidden');
+
+        // Video control (admin/owner)
+        const isAdminOrOwner = (user.role === 'admin' || user.role === 'owner');
+        document.getElementById('videoControl').classList.toggle('hidden', !isAdminOrOwner);
+        if (isAdminOrOwner) document.getElementById('videoLinkInput').value = getVideoUrl();
+
+        // Manajemen user (admin/owner)
+        document.getElementById('userManagement').classList.toggle('hidden', !isAdminOrOwner);
+        if (isAdminOrOwner) renderManageTable(user);
+
+        // Manajemen role owner
+        document.getElementById('roleManagement').classList.toggle('hidden', user.role !== 'owner');
+        if (user.role === 'owner') renderRoleManage();
+
+        // Manajemen role admin (khusus dyrexyy)
+        document.getElementById('adminRoleManagement').classList.toggle('hidden', user.username !== 'dyrexyy');
+        if (user.username === 'dyrexyy') renderAdminRoleManage();
+
+        // Manajemen VIP (khusus dyrexyy)
+        document.getElementById('vipManagement').classList.toggle('hidden', user.username !== 'dyrexyy');
+        if (user.username === 'dyrexyy') renderVipManage();
+
+        // Broadcast (khusus dyrexyy)
+        document.getElementById('broadcastSection').classList.toggle('hidden', user.username !== 'dyrexyy');
+        if (user.username === 'dyrexyy') renderBroadcastList();
+
+        // Logo (khusus dyrexyy)
+        document.getElementById('logoSection').classList.toggle('hidden', user.username !== 'dyrexyy');
+        if (user.username === 'dyrexyy') document.getElementById('logoPreview').src = getLogo() || '';
+
+        // Inbox untuk member biasa
+        const isMember = (user.role === 'member' || user.role === 'VIP member') && user.username !== 'dyrexyy' && user.username !== 'adyhansome';
+        document.getElementById('inboxSection').classList.toggle('hidden', !isMember);
+        if (isMember) {
+            const msgs = getMessages();
+            document.getElementById('inboxMessages').innerHTML = msgs.length ? msgs.map(m => `<div class="message-bubble admin"><span class="message-sender">Admin</span> <span class="message-time">${m.time}</span><p>${m.text}</p></div>`).join('') : '<p class="small-note">Belum ada pesan.</p>';
+        }
+
+        // Iklan untuk member biasa
+        const isMemberBiasa = user.role === 'member' && user.username !== 'dyrexyy' && user.username !== 'adyhansome';
+        document.getElementById('iklanMemberSection').classList.toggle('hidden', !isMemberBiasa);
+        if (isMemberBiasa) {
+            document.getElementById('promoIklan').style.backgroundImage = `url('${getIklan()}')`;
+            setupIklanClose(user.username);
+        }
+
+        // Kontrol iklan untuk admin
+        document.getElementById('iklanControl').classList.toggle('hidden', user.username !== 'dyrexyy');
+        if (user.username === 'dyrexyy') document.getElementById('promoIklan').style.backgroundImage = `url('${getIklan()}')`;
+
+        // Reset pencarian
+        document.getElementById('searchResult').innerHTML = '<p style="color:#99b3ff;text-align:center;">Ketik untuk mencari user</p>';
+        document.getElementById('searchUserInput').value = '';
+    }
+
+    // ========== RENDER MANAGE TABLE (ban/unban) ==========
+    function renderManageTable(currentUser) {
+        const banned = getBanned();
+        let html = '';
+        users.forEach(u => {
+            const canBan = (u.role === 'member' || u.role === 'VIP member');
+            const status = banned.includes(u.username) ? 'Banned' : 'Active';
+            const statusClass = banned.includes(u.username) ? 'badge-banned' : '';
+            let action = '';
+            if (canBan) {
+                if (banned.includes(u.username)) action = `<button class="action-btn unban-btn" data-user="${u.username}">Unban</button>`;
+                else action = `<button class="action-btn ban-btn" data-user="${u.username}">Ban</button>`;
+            } else action = '<span class="badge">🔒</span>';
+            html += `<tr><td>${u.username}</td><td>${u.role}</td><td><span class="badge ${statusClass}">${status}</span></td><td>${action}</td></tr>`;
+        });
+        document.getElementById('userManageBody').innerHTML = html;
+
+        document.querySelectorAll('.ban-btn').forEach(b => b.addEventListener('click', e => { if (confirm('Ban?')) { banUser(e.target.dataset.user); renderManageTable(currentUser); } }));
+        document.querySelectorAll('.unban-btn').forEach(b => b.addEventListener('click', e => { if (confirm('Unban?')) { unbanUser(e.target.dataset.user); renderManageTable(currentUser); } }));
+    }
+
+    // ========== RENDER ROLE OWNER ==========
+    function renderRoleManage() {
+        let html = '';
+        users.forEach(u => {
+            html += `<tr><td>${u.username}</td><td>${u.role}</td><td><select id="owner-role-${u.username}"><option value="member" ${u.role==='member'?'selected':''}>member</option><option value="VIP member" ${u.role==='VIP member'?'selected':''}>VIP member</option><option value="admin" ${u.role==='admin'?'selected':''}>admin</option><option value="owner" ${u.role==='owner'?'selected':''}>owner</option></select></td><td><button class="btn-small btn-success update-role" data-user="${u.username}" data-owner="true">Update</button></td></tr>`;
+        });
+        document.getElementById('roleManageBody').innerHTML = html;
+        document.querySelectorAll('.update-role[data-owner="true"]').forEach(b => b.addEventListener('click', e => {
+            const username = e.target.dataset.user;
+            const newRole = document.getElementById(`owner-role-${username}`).value;
+            if (confirm(`Ubah role ${username} menjadi ${newRole}?`)) {
+                const idx = users.findIndex(u => u.username === username);
+                if (idx !== -1) {
+                    users[idx].role = newRole;
+                    if (newRole !== 'VIP member') { users[idx].vipExpiresAt = null; users[idx].borderTheme = ''; }
+                    saveUsers();
+                    renderUserTable();
+                    const cur = getLoggedInUser();
+                    if (cur) {
+                        if (cur.username === username) { cur.role = newRole; setLoggedInUser(cur); showDashboard(cur); }
+                        else { renderManageTable(cur); renderRoleManage(); renderAdminRoleManage(); renderVipManage(); }
+                    }
+                }
+            }
+        }));
+    }
+
+    // ========== RENDER ADMIN ROLE (dyrexyy) ==========
+    function renderAdminRoleManage() {
+        let html = '';
+        users.forEach(u => {
+            if (u.role === 'owner') html += `<tr><td>${u.username}</td><td>${u.role}</td><td colspan="2">(owner tidak bisa diubah)</td></tr>`;
+            else html += `<tr><td>${u.username}</td><td>${u.role}</td><td><select id="admin-role-${u.username}"><option value="member" ${u.role==='member'?'selected':''}>member</option><option value="VIP member" ${u.role==='VIP member'?'selected':''}>VIP member</option><option value="admin" ${u.role==='admin'?'selected':''}>admin</option></select></td><td><button class="btn-small btn-success update-role-admin" data-user="${u.username}">Update</button></td></tr>`;
+        });
+        document.getElementById('adminRoleManageBody').innerHTML = html;
+        document.querySelectorAll('.update-role-admin').forEach(b => b.addEventListener('click', e => {
+            const username = e.target.dataset.user;
+            const newRole = document.getElementById(`admin-role-${username}`).value;
+            if (confirm(`Ubah role ${username} menjadi ${newRole}?`)) {
+                const idx = users.findIndex(u => u.username === username);
+                if (idx !== -1) {
+                    users[idx].role = newRole;
+                    if (newRole !== 'VIP member') { users[idx].vipExpiresAt = null; users[idx].borderTheme = ''; }
+                    saveUsers();
+                    renderUserTable();
+                    const cur = getLoggedInUser();
+                    if (cur) {
+                        if (cur.username === username) { cur.role = newRole; setLoggedInUser(cur); showDashboard(cur); }
+                        else { renderManageTable(cur); renderAdminRoleManage(); renderVipManage(); }
+                    }
+                }
+            }
+        }));
+    }
+
+    // ========== RENDER VIP MANAGE ==========
+    function renderVipManage() {
+        let html = '';
+        users.forEach(u => {
+            if (u.role === 'member' || u.role === 'VIP member') {
+                html += `<tr><td>${u.username}</td><td>${u.role}</td><td><input type="checkbox" id="vip-check-${u.username}" ${u.role==='VIP member'?'checked':''}></td><td><select id="vip-durasi-${u.username}"><option value="1">1 hari</option><option value="7">7 hari</option><option value="30">30 hari</option><option value="0">Permanen</option></select></td><td><button class="btn-small btn-success apply-vip" data-user="${u.username}">Terapkan</button></td></tr>`;
+            }
+        });
+        document.getElementById('vipManageBody').innerHTML = html;
+        document.querySelectorAll('.apply-vip').forEach(b => b.addEventListener('click', e => {
+            const username = e.target.dataset.user;
+            const isVip = document.getElementById(`vip-check-${username}`).checked;
+            const durasi = parseInt(document.getElementById(`vip-durasi-${username}`).value);
+            const idx = users.findIndex(u => u.username === username);
+            if (idx !== -1) {
+                if (isVip) {
+                    users[idx].role = 'VIP member';
+                    users[idx].vipExpiresAt = durasi === 0 ? null : Date.now() + durasi*24*60*60*1000;
+                    if (!users[idx].borderTheme) users[idx].borderTheme = 'chinese';
+                } else {
+                    users[idx].role = 'member';
+                    users[idx].vipExpiresAt = null;
+                    users[idx].borderTheme = '';
+                }
+                saveUsers();
+                renderUserTable();
+                const cur = getLoggedInUser();
+                if (cur) {
+                    if (cur.username === username) { cur.role = users[idx].role; cur.vipExpiresAt = users[idx].vipExpiresAt; cur.borderTheme = users[idx].borderTheme; setLoggedInUser(cur); showDashboard(cur); }
+                    else { renderManageTable(cur); renderAdminRoleManage(); renderVipManage(); }
+                }
+            }
+        }));
+    }
+
+    // ========== RENDER BROADCAST LIST ==========
+    function renderBroadcastList() {
+        const msgs = getMessages();
+        const list = document.getElementById('broadcastMessageList');
+        if (!msgs.length) list.innerHTML = '<p class="small-note">Belum ada pesan.</p>';
+        else {
+            list.innerHTML = msgs.map(m => `<div class="message-bubble admin" style="position:relative;"><button class="delete-msg-btn" data-id="${m.id}">×</button><span class="message-sender">Admin</span> <span class="message-time">${m.time}</span><p>${m.text}</p></div>`).join('');
+            document.querySelectorAll('.delete-msg-btn').forEach(btn => btn.addEventListener('click', e => { deleteMessage(parseFloat(e.target.dataset.id)); renderBroadcastList(); }));
+        }
+    }
+
+    // ========== IKLAN CLOSE 10x ==========
+    function setupIklanClose(username) {
+        const btn = document.getElementById('closePromoBtn');
+        const promo = document.getElementById('promoIklan');
+        if (!btn) return;
+        if (sessionStorage.getItem(`iklanClosed_${username}`) === 'true') { promo.style.display = 'none'; return; }
+        promo.style.display = 'block';
+        let count = 0;
+        const newBtn = btn.cloneNode(true);
+        btn.parentNode.replaceChild(newBtn, btn);
+        newBtn.addEventListener('click', () => { count++; if (count >= 10) { promo.style.display = 'none'; sessionStorage.setItem(`iklanClosed_${username}`, 'true'); } });
+    }
+
+    // ========== SHOW LOGIN ==========
+    function showLogin() {
+        document.getElementById('loginSection').classList.remove('hidden');
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('loginError').classList.add('hidden');
+    }
+
+    // ========== SAVE PROFILE (HANYA GAMBAR) ==========
+    function saveProfile(current) {
+        const newUsername = document.getElementById('newUsername').value.trim();
+        const newPass = document.getElementById('newPassword').value;
+        const confirm = document.getElementById('confirmPassword').value;
+        const imgFile = document.getElementById('profilePicInput').files[0];
+        const border = document.getElementById('borderThemeSelect').value;
+        const msg = document.getElementById('profileMessage');
+
+        // Validasi username
+        if (!newUsername) {
+            showMessage(msg, 'Username tidak boleh kosong', '#4d1f2c');
+            return;
+        }
+        if (users.some(u => u.username === newUsername && u.username !== current.username)) {
+            showMessage(msg, 'Username sudah dipakai', '#4d1f2c');
+            return;
+        }
+        // Validasi password
+        if (newPass) {
+            if (newPass.length < 6) {
+                showMessage(msg, 'Password minimal 6 karakter', '#4d1f2c');
+                return;
+            }
+            if (newPass !== confirm) {
+                showMessage(msg, 'Konfirmasi password tidak cocok', '#4d1f2c');
+                return;
+            }
+        }
+
+        // Siapkan data
+        let pic = current.profilePic;
+
+        // Fungsi untuk menyimpan setelah file selesai dibaca
+        const doUpdate = () => {
+            const idx = users.findIndex(u => u.username === current.username);
+            if (idx !== -1) {
+                users[idx].username = newUsername;
+                if (newPass) users[idx].password = newPass;
+                users[idx].profilePic = pic;
+                users[idx].borderTheme = border;
+                saveUsers();
+                renderUserTable();
+
+                // Update session
+                const updated = { ...users[idx] };
+                setLoggedInUser(updated);
+
+                // Tampilkan pesan sukses
+                showMessage(msg, 'Profil berhasil diperbarui!', '#1d6b41');
+
+                // Refresh dashboard
+                showDashboard(updated);
+            }
+        };
+
+        // Jika ada file gambar
+        if (imgFile) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pic = e.target.result;
+                doUpdate();
+            };
+            reader.readAsDataURL(imgFile);
+        } else {
+            doUpdate();
+        }
+    }
+
+    // Helper untuk menampilkan pesan
+    function showMessage(el, text, bg) {
+        el.innerText = text;
+        el.classList.remove('hidden');
+        el.style.background = bg;
+        setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ========== PENCARIAN ==========
+    function setupSearch() {
+        document.getElementById('searchUserInput').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            const res = document.getElementById('searchResult');
+            if (!q) { res.innerHTML = '<p style="color:#99b3ff;text-align:center;">Ketik untuk mencari user</p>'; return; }
+            const filtered = users.filter(u => u.username.toLowerCase().includes(q));
+            if (!filtered.length) { res.innerHTML = '<p style="color:#ffadad;text-align:center;">Tidak ditemukan</p>'; return; }
+            let html = '';
+            filtered.forEach(u => {
+                const border = borderClass(u.role, u.borderTheme);
+                html += `<div class="search-result-item"><img src="${u.profilePic || 'https://via.placeholder.com/30/0a142c/5f91ff?text=User'}" class="search-result-img ${border}"><span>${u.username}</span><span class="badge">${u.role}</span></div>`;
+            });
+            res.innerHTML = html;
+        });
+    }
+
+    // ========== EVENT LISTENERS ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        updateHeader();
+        const user = getLoggedInUser();
+        if (user) {
+            const exists = users.some(u => u.username === user.username && u.password === user.password);
+            if (exists && !isBanned(user.username)) showDashboard(user);
+            else { clearSession(); showLogin(); }
+        } else showLogin();
+
+        // Login
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            checkVip();
+            const found = users.find(u => u.username === username && u.password === password);
+            if (found) {
+                if (isBanned(username)) { document.getElementById('loginError').innerText = 'Akun dibanned!'; document.getElementById('loginError').classList.remove('hidden'); return; }
+                setLoggedInUser(found);
+                showDashboard(found);
+            } else { document.getElementById('loginError').innerText = 'Username/password salah!'; document.getElementById('loginError').classList.remove('hidden'); }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => { clearSession(); showLogin(); });
+
+        document.getElementById('setVideoBtn').addEventListener('click', () => { const v = document.getElementById('videoLinkInput').value.trim(); if (v) setVideoUrl(v); else alert('Masukkan link'); });
+
+        document.getElementById('setIklanBtn').addEventListener('click', () => {
+            const f = document.getElementById('iklanFileInput').files[0];
+            if (f) { const r = new FileReader(); r.onload = e => setIklan(e.target.result); r.readAsDataURL(f); } else alert('Pilih file');
+        });
+
+        document.getElementById('saveProfileBtn').addEventListener('click', () => { const u = getLoggedInUser(); if (u) saveProfile(u); });
+
+        document.getElementById('sendBroadcastBtn').addEventListener('click', () => {
+            const msg = document.getElementById('broadcastMessage').value.trim();
+            if (msg) { addMessage(msg); document.getElementById('broadcastMessage').value = ''; renderBroadcastList(); } else alert('Pesan kosong');
+        });
+
+        document.getElementById('deleteAllBroadcastBtn').addEventListener('click', () => { if (confirm('Hapus semua?')) { deleteAllMessages(); renderBroadcastList(); } });
+
+        document.getElementById('setLogoBtn').addEventListener('click', () => {
+            const f = document.getElementById('logoFileInput').files[0];
+            if (f) { const r = new FileReader(); r.onload = e => { setLogo(e.target.result); document.getElementById('logoPreview').src = e.target.result; }; r.readAsDataURL(f); } else alert('Pilih file');
+        });
+
+        document.getElementById('resetLogoBtn').addEventListener('click', () => { setLogo(null); document.getElementById('logoPreview').src = ''; });
+
+        document.getElementById('loginPassword').addEventListener('keypress', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+
+        // Preview gambar
+        document.getElementById('profilePicInput').addEventListener('change', e => {
+            const f = e.target.files[0];
+            if (f) { const r = new FileReader(); r.onload = ev => { document.getElementById('profilePicPreview').src = ev.target.result; }; r.readAsDataURL(f); }
+        });
+
+        setupSearch();
+    });
+})();
+</script>
+</body>
+</html>
